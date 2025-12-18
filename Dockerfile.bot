@@ -1,0 +1,22 @@
+# Telegram Bot Dockerfile
+# This builds the Telegram bot service
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy root package.json and package-lock.json (bot uses root dependencies)
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install --production
+
+# Copy bot code
+COPY bot/ ./bot/
+
+# Expose no ports (bot doesn't need HTTP)
+# Bot communicates with Telegram API and backend API
+
+# Start the bot
+CMD ["node", "bot/index.js"]
+

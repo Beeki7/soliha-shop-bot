@@ -1,0 +1,166 @@
+// Language translations for Telegram Bot
+// Supports: English (en), Uzbek (uz), Russian (ru)
+
+const translations = {
+  en: {
+    // Welcome messages
+    welcome: `👋 *Welcome to our Women's Clothing Store!*\n\n` +
+      `Discover our latest collection of elegant and stylish clothing.\n\n` +
+      `Use the buttons below to browse our products or type /products to see all items.`,
+    
+    // Buttons
+    browseProducts: '👗 Browse Products',
+    contactUs: '📞 Contact Us',
+    previous: '⬅️ Previous',
+    next: 'Next ➡️',
+    orderNow: '🛒 Order Now',
+    contactAdmin: '📞 Contact Admin',
+    viewAllProducts: '📋 View All Products',
+    changeLanguage: '🌐 Change Language',
+    
+    // Language selection
+    selectLanguage: '🌐 *Select Language / Выберите язык / Tilni tanlang*',
+    languageChanged: '✅ Language changed to English',
+    
+    // Product messages
+    noProducts: '😔 Sorry, we currently have no products available. Please check back later!',
+    noProductsAvailable: 'No products available. Type /start to begin.',
+    errorLoadingProduct: '❌ Error loading product. Please try again.',
+    price: 'Price',
+    
+    // Contact message
+    contactInfo: `📞 *Contact Information*\n\n` +
+      `For inquiries, orders, or support, please contact our admin:\n\n` +
+      `You can reach us through this bot or email us at @bekii7`,
+    
+    // Order message
+    orderRequest: 'Order Request',
+    orderReceived: 'Your order request has been received! Our admin will contact you shortly to confirm your order.\n\n' +
+      'Please make sure you\'re ready to provide your shipping address when contacted.',
+    
+    // Commands
+    productsCommand: 'Products'
+  },
+  
+  uz: {
+    // Welcome messages
+    welcome: `👋 *Ayollar Kiyimlar Do'koniga Xush Kelibsiz!*\n\n` +
+      `Bizning zamonaviy va nafis kiyimlar to'plamimizni kashf eting.\n\n` +
+      `Mahsulotlarni ko'rish uchun quyidagi tugmalardan foydalaning yoki /products buyrug'ini kiriting.`,
+    
+    // Buttons
+    browseProducts: '👗 Mahsulotlarni Ko\'rish',
+    contactUs: '📞 Biz Bilan Bog\'lanish',
+    previous: '⬅️ Oldingi',
+    next: 'Keyingi ➡️',
+    orderNow: '🛒 Buyurtma Berish',
+    contactAdmin: '📞 Admin Bilan Bog\'lanish',
+    viewAllProducts: '📋 Barcha Mahsulotlar',
+    changeLanguage: '🌐 Tilni O\'zgartirish',
+    
+    // Language selection
+    selectLanguage: '🌐 *Tilni tanlang / Выберите язык / Select Language*',
+    languageChanged: '✅ Til O\'zbek tiliga o\'zgartirildi',
+    
+    // Product messages
+    noProducts: '😔 Kechirasiz, hozirda bizda mahsulotlar mavjud emas. Iltimos, keyinroq qayta tekshiring!',
+    noProductsAvailable: 'Mahsulotlar mavjud emas. Boshlash uchun /start buyrug\'ini kiriting.',
+    errorLoadingProduct: '❌ Mahsulotni yuklashda xatolik yuz berdi. Iltimos, qayta urinib ko\'ring.',
+    price: 'Narx',
+    
+    // Contact message
+    contactInfo: `📞 *Aloqa Ma'lumotlari*\n\n` +
+      `Savollar, buyurtmalar yoki yordam uchun adminimiz bilan bog'laning:\n\n` +
+      `Siz bizga ushbu bot orqali yoki @bekii7 elektron pochta orqali murojaat qilishingiz mumkin.`,
+    
+    // Order message
+    orderRequest: 'Buyurtma So\'rovi',
+    orderReceived: 'Sizning buyurtma so\'rovingiz qabul qilindi! Adminimiz buyurtmangizni tasdiqlash uchun tez orada siz bilan bog\'lanadi.\n\n' +
+      'Iltimos, siz bilan bog\'lanishganda yetkazib berish manzilingizni taqdim etishga tayyor bo\'ling.',
+    
+    // Commands
+    productsCommand: 'Mahsulotlar'
+  },
+  
+  ru: {
+    // Welcome messages
+    welcome: `👋 *Добро пожаловать в наш магазин женской одежды!*\n\n` +
+      `Откройте для себя нашу последнюю коллекцию элегантной и стильной одежды.\n\n` +
+      `Используйте кнопки ниже для просмотра товаров или введите /products, чтобы увидеть все товары.`,
+    
+    // Buttons
+    browseProducts: '👗 Просмотреть товары',
+    contactUs: '📞 Связаться с нами',
+    previous: '⬅️ Назад',
+    next: 'Далее ➡️',
+    orderNow: '🛒 Заказать сейчас',
+    contactAdmin: '📞 Связаться с администратором',
+    viewAllProducts: '📋 Просмотреть все товары',
+    changeLanguage: '🌐 Изменить язык',
+    
+    // Language selection
+    selectLanguage: '🌐 *Выберите язык / Select Language / Tilni tanlang*',
+    languageChanged: '✅ Язык изменен на русский',
+    
+    // Product messages
+    noProducts: '😔 Извините, в настоящее время у нас нет товаров. Пожалуйста, зайдите позже!',
+    noProductsAvailable: 'Товары недоступны. Введите /start для начала.',
+    errorLoadingProduct: '❌ Ошибка загрузки товара. Пожалуйста, попробуйте снова.',
+    price: 'Цена',
+    
+    // Contact message
+    contactInfo: `📞 *Контактная информация*\n\n` +
+      `По вопросам, заказам или поддержке, пожалуйста, свяжитесь с нашим администратором:\n\n` +
+      `Вы можете связаться с нами через этого бота или написать нам на @bekii7`,
+    
+    // Order message
+    orderRequest: 'Запрос на заказ',
+    orderReceived: 'Ваш запрос на заказ получен! Наш администратор свяжется с вами в ближайшее время для подтверждения заказа.\n\n' +
+      'Пожалуйста, убедитесь, что вы готовы предоставить адрес доставки при обращении.',
+    
+    // Commands
+    productsCommand: 'Товары'
+  }
+};
+
+// Get translation for a key
+function t(lang, key) {
+  const langData = translations[lang] || translations.en;
+  return langData[key] || translations.en[key] || key;
+}
+
+// User language storage (will be passed from main bot file)
+let userStateRef = null;
+
+// Initialize with userState reference
+function initUserState(userState) {
+  userStateRef = userState;
+}
+
+// Get user language (default: English)
+function getUserLanguage(chatId) {
+  // In production, store this in database
+  // For now, use userState
+  if (!userStateRef) return 'en';
+  return userStateRef[chatId]?.language || 'en';
+}
+
+// Set user language
+function setUserLanguage(chatId, lang) {
+  if (!userStateRef) {
+    userStateRef = {};
+  }
+  if (!userStateRef[chatId]) {
+    userStateRef[chatId] = {};
+  }
+  userStateRef[chatId].language = lang;
+}
+
+module.exports = {
+  translations,
+  t,
+  getUserLanguage,
+  setUserLanguage,
+  initUserState
+};
+

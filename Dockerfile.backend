@@ -1,0 +1,26 @@
+# Backend Dockerfile
+# This builds the Express.js backend API
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy root package.json and package-lock.json (backend dependencies)
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install --production
+
+# Copy backend code
+COPY server.js ./
+COPY backend/ ./backend/
+
+# Create uploads directory
+RUN mkdir -p uploads
+
+# Expose port
+EXPOSE 3000
+
+# Start the server
+CMD ["node", "server.js"]
+

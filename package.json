@@ -1,0 +1,30 @@
+{
+  "name": "telegram-clothing-store",
+  "version": "1.0.0",
+  "description": "Telegram Bot for Women's Clothing Online Store with Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "bot": "node bot/index.js",
+    "dev:bot": "nodemon bot/index.js"
+  },
+  "keywords": ["telegram", "bot", "ecommerce", "clothing"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "dotenv": "^16.3.1",
+    "node-telegram-bot-api": "^0.64.0",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "axios": "^1.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
+
