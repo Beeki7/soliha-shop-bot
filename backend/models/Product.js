@@ -1,13 +1,33 @@
 const mongoose = require('mongoose');
 
+// Import categories from bot constants to keep them in sync
+// Define product categories locally as well for the model
+const PRODUCT_CATEGORIES = [
+  'shoes',
+  'long-dresses',
+  'bags',
+  'pants-skirts',
+  'coats-jackets',
+  'tshirts-sweaters',
+  'sets'
+];
+
+const FILTER_CATEGORIES = [
+  'all',
+  ...PRODUCT_CATEGORIES
+];
+
 // Flexible schema that supports both old (string) and new (multi-language object) formats
 const productSchema = new mongoose.Schema({
   // Multi-language titles (supports both object and string for backward compatibility)
+  // OPTIONAL - Can be filled by AI image analysis
   title: {
     type: mongoose.Schema.Types.Mixed,
-    required: [true, 'Product title is required'],
+    required: [false, 'Product title is required'],
     validate: {
       validator: function(v) {
+        // Accept null/undefined (for AI generation)
+        if (v === null || v === undefined) return true;
         // Accept either string or object with en/uz/ru
         if (typeof v === 'string') return v.trim().length > 0;
         if (typeof v === 'object' && v !== null) {
@@ -19,11 +39,14 @@ const productSchema = new mongoose.Schema({
     }
   },
   // Multi-language descriptions (supports both object and string for backward compatibility)
+  // OPTIONAL - Can be filled by AI image analysis
   description: {
     type: mongoose.Schema.Types.Mixed,
-    required: [true, 'Product description is required'],
+    required: [false, 'Product description is required'],
     validate: {
       validator: function(v) {
+        // Accept null/undefined (for AI generation)
+        if (v === null || v === undefined) return true;
         // Accept either string or object with en/uz/ru
         if (typeof v === 'string') return v.trim().length > 0;
         if (typeof v === 'object' && v !== null) {
@@ -43,8 +66,18 @@ const productSchema = new mongoose.Schema({
   // Currency settings
   currency: {
     type: String,
-    enum: ['USD', 'UZS', 'RUB'],
-    default: 'USD'
+    enum: ['UZS', 'USD', 'RUB'],
+    default: 'UZS'
+  },
+  // Add category field with enum validation
+  // OPTIONAL - Can be filled by AI image analysis
+  category: {
+    type: String,
+    enum: PRODUCT_CATEGORIES,
+    default: 'shoes',
+    lowercase: true,
+    trim: true,
+    required: [false, 'Product category is optional']
   },
   imageUrl: {
     type: String,
@@ -66,5 +99,7 @@ productSchema.virtual('descriptionString').get(function() {
 });
 
 module.exports = mongoose.model('Product', productSchema);
+module.exports.PRODUCT_CATEGORIES = PRODUCT_CATEGORIES;
+module.exports.FILTER_CATEGORIES = FILTER_CATEGORIES;
 
 

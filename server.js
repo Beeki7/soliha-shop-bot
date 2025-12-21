@@ -41,9 +41,11 @@ app.get('/health', (req, res) => {
 // API Routes
 const productRoutes = require('./backend/routes/productRoutes');
 const authRoutes = require('./backend/routes/authRoutes');
+const cartRoutes = require('./backend/routes/cartRoutes');
 
 app.use('/api/products', productRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/cart', cartRoutes);
 
 // Serve admin panel static files (only in production or if build exists)
 const adminBuildPath = path.join(__dirname, 'admin-panel/build');

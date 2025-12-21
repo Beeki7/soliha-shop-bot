@@ -7,7 +7,7 @@ export const LanguageProvider = ({ children }) => {
     return localStorage.getItem('adminLanguage') || 'en';
   });
   const [currency, setCurrency] = useState(() => {
-    return localStorage.getItem('adminCurrency') || 'USD';
+    return localStorage.getItem('adminCurrency') || 'UZS';
   });
 
   useEffect(() => {

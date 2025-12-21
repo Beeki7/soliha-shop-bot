@@ -1,4 +1,5 @@
 const Product = require('../models/Product');
+const { PRODUCT_CATEGORIES, FILTER_CATEGORIES } = require('../models/Product');
 const path = require('path');
 
 // Helper functions to extract title/description (handles both old string and new object formats)
@@ -22,11 +23,40 @@ function getDescription(product, lang) {
   return '';
 }
 
-// Get all products
+// Validate category for product creation (excludes 'all')
+function isValidProductCategory(category) {
+  return PRODUCT_CATEGORIES.includes(category.toLowerCase());
+}
+
+// Validate category for filtering (includes 'all')
+function isValidFilterCategory(category) {
+  return FILTER_CATEGORIES.includes(category.toLowerCase());
+}
+
+// Get all products with optional category filtering
 exports.getAllProducts = async (req, res) => {
   try {
-    const { lang } = req.query; // Get language from query parameter
-    const products = await Product.find().sort({ createdAt: -1 });
+    const { lang, category } = req.query;
+    
+    // Build query object
+    let query = {};
+    
+    // If category is specified and it's not 'all', add it to the query
+    if (category && category.toLowerCase() !== 'all') {
+      const normalizedCategory = category.toLowerCase();
+      
+      // Validate category
+      if (!isValidProductCategory(normalizedCategory)) {
+        return res.status(400).json({ 
+          error: 'Invalid category',
+          validCategories: PRODUCT_CATEGORIES
+        });
+      }
+      
+      query.category = normalizedCategory;
+    }
+    
+    const products = await Product.find(query).sort({ createdAt: -1 });
     
     // Transform products to include language-specific fields
     const transformedProducts = products.map(product => {
@@ -71,32 +101,55 @@ exports.getProductById = async (req, res) => {
 // Create new product
 exports.createProduct = async (req, res) => {
   try {
-    const { title, description, price, currency, titleUz, descriptionUz, titleRu, descriptionRu } = req.body;
+    const { title, description, price, currency, titleUz, descriptionUz, titleRu, descriptionRu, category } = req.body;
     
     // Check if image was uploaded
     if (!req.file) {
       return res.status(400).json({ error: 'Product image is required' });
     }
 
+    // Validate category if provided (but it's optional - can come from AI)
+    if (category && !isValidProductCategory(category)) {
+      return res.status(400).json({ 
+        error: 'Invalid category',
+        validCategories: PRODUCT_CATEGORIES
+      });
+    }
+
     // Construct image URL (relative to server)
     const imageUrl = `/uploads/${req.file.filename}`;
 
     // Build multi-language product data
+    // Title and description can be null (will be filled by AI before reaching here)
+    // But if provided, build the multi-language structure
     const productData = {
-      title: {
+      imageUrl,
+      price: parseFloat(price),
+      currency: currency || 'UZS'
+    };
+
+    // Add title (can be null for AI processing)
+    if (title !== undefined || titleUz !== undefined || titleRu !== undefined) {
+      productData.title = {
         en: title || '',
         uz: titleUz || title || '',
         ru: titleRu || title || ''
-      },
-      description: {
+      };
+    }
+
+    // Add description (can be null for AI processing)
+    if (description !== undefined || descriptionUz !== undefined || descriptionRu !== undefined) {
+      productData.description = {
         en: description || '',
         uz: descriptionUz || description || '',
         ru: descriptionRu || description || ''
-      },
-      price: parseFloat(price),
-      currency: currency || 'USD',
-      imageUrl
-    };
+      };
+    }
+
+    // Add category (can be null for AI processing)
+    if (category !== undefined) {
+      productData.category = category;
+    }
 
     const product = new Product(productData);
     const savedProduct = await product.save();
@@ -115,7 +168,7 @@ exports.createProduct = async (req, res) => {
 // Update product
 exports.updateProduct = async (req, res) => {
   try {
-    const { title, description, price, currency, titleUz, descriptionUz, titleRu, descriptionRu } = req.body;
+    const { title, description, price, currency, titleUz, descriptionUz, titleRu, descriptionRu, category } = req.body;
     const updateData = {};
 
     // Build multi-language update object
@@ -135,6 +188,17 @@ exports.updateProduct = async (req, res) => {
     
     if (price !== undefined) updateData.price = parseFloat(price);
     if (currency !== undefined) updateData.currency = currency;
+    
+    // Validate and add category if provided
+    if (category !== undefined) {
+      if (!isValidProductCategory(category)) {
+        return res.status(400).json({ 
+          error: 'Invalid category',
+          validCategories: PRODUCT_CATEGORIES
+        });
+      }
+      updateData.category = category;
+    }
 
     // If new image is uploaded, update imageUrl
     if (req.file) {
