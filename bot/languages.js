@@ -51,63 +51,7 @@ const translations = {
       'Please make sure you\'re ready to provide your shipping address when contacted.',
     
     // Commands
-    productsCommand: 'Products',
-    
-    // Cart messages
-    addToCart: '➕ Add to Cart',
-    viewCart: '🛒 View Cart',
-    selectSize: '📏 Select Size',
-    sizeSelected: 'Size: ',
-    quantity: 'Quantity',
-    increase: '➕',
-    decrease: '➖',
-    remove: '❌ Remove',
-    cartEmpty: '🛒 Your cart is empty. Start shopping!',
-    cartTotal: 'Cart Total',
-    cartItems: 'Items in cart',
-    placeOrder: '✅ Place Order',
-    goBack: '⬅️ Back',
-    goToCatalog: '📚 Back to Catalog',
-    confirmOrder: '✅ Confirm Order',
-    cancelOrder: '❌ Cancel',
-    orderConfirmed: '✅ Order confirmed!',
-    orderNumberLabel: 'Order #',
-    subtotal: 'Subtotal',
-    grandTotal: 'Grand Total',
-    orderDetails: '📋 Order Details',
-    orderPlaced: '✅ Your order has been placed successfully!',
-    adminNotification: 'New order received',
-    addedToCart: '✅ Product added to cart!',
-    errorAddingToCart: '❌ Error adding product to cart. Please try again.',
-    errorPlacingOrder: '❌ Error placing order. Please try again.',
-    selectCategory: 'Please select a category to browse:',
-    
-    // Checkout options (NEW)
-    choosePaymentMethod: '💳 <b>How would you like to complete your purchase?</b>\n\n' +
-      '🔹 <b>Pay Online:</b> Complete payment now via Telegram\n' +
-      '🔹 <b>Reserve in Store:</b> Reserve items for 24 hours, try them on in store, pay later',
-    payOnline: '💳 Pay Online',
-    reserveInStore: '🛍️ Reserve in Store (24h)',
-    reservationInfo: '📍 <b>Store Reservation (24 Hours)</b>\n\n' +
-      '✅ Your items will be held for you\n' +
-      '⏰ Valid for 24 hours from now\n' +
-      '🏪 Visit our store to try items and pay\n\n' +
-      '<b>Expires:</b> ',
-    reservationConfirmed: '✅ <b>Reservation Confirmed!</b>\n\n' +
-      '📌 Order #: ',
-    reservationExpiresIn: '\n⏰ Expires in 24 hours\n' +
-      '🏪 Visit our store to complete purchase\n' +
-      '👤 Show this order number to staff',
-    onlinePaymentInfo: '💳 <b>Online Payment</b>\n\n' +
-      'Proceeding to secure payment...\n' +
-      'Order #: ',
-    onlinePaymentProcessing: '\n\n' +
-      'Please complete the payment to finalize your order.',
-    onlinePaidSuccess: '✅ <b>Payment Received!</b>\n\n' +
-      '🎉 Your order has been confirmed\n' +
-      '📌 Order #: ',
-    onlinePaidMessage: '\n\n' +
-      'Thank you for your purchase! Your items will be prepared for shipment.',
+    productsCommand: 'Products'
   },
   
   uz: {
@@ -131,7 +75,7 @@ const translations = {
     categoryShoes: '👠 TuflI',
     categoryDresses: '👗 Uzun Ko\'ylaklar',
     categoryBags: '👜 Sumkalar',
-    categoryPants: '👖 Shim va Yubkalar',
+    categoryPants: '👖 Shim va Etaklar',
     categoryCoats: '🧥 Palto va Jaketlar',
     categoryTshirts: '👕 Ko\'ylaklar va Sviterlar',
     categorySets: '✨ To\'plamlar',
@@ -159,63 +103,7 @@ const translations = {
       'Iltimos, siz bilan bog\'lanishganda yetkazib berish manzilingizni taqdim etishga tayyor bo\'ling.',
     
     // Commands
-    productsCommand: 'Mahsulotlar',
-    
-    // Cart messages
-    addToCart: '➕ Savatchaga Qo\'shish',
-    viewCart: '🛒 Savatchani Ko\'rish',
-    selectSize: '📏 Olchamni Tanlang',
-    sizeSelected: 'Olchami: ',
-    quantity: 'Miqdori',
-    increase: '➕',
-    decrease: '➖',
-    remove: '❌ O\'chirish',
-    cartEmpty: '🛒 Sizning savatchangiz bo\'sh. Xarid qilishni boshlang!',
-    cartTotal: 'Savatchaning Umumiy Narxi',
-    cartItems: 'Savatchada narsalar',
-    placeOrder: '✅ Buyurtma Berish',
-    goBack: '⬅️ Orqaga',
-    goToCatalog: '📚 Katalogga Orqaga',
-    confirmOrder: '✅ Buyurtmani Tasdiqlash',
-    cancelOrder: '❌ Bekor Qilish',
-    orderConfirmed: '✅ Buyurtma tasdiqlandi!',
-    orderNumberLabel: 'Buyurtma #',
-    subtotal: 'Oraliq Jami',
-    grandTotal: 'Umumiy Jami',
-    orderDetails: '📋 Buyurtma Tafsilotlari',
-    orderPlaced: '✅ Buyurtmangiz muvaffaqiyatli joylashtirildi!',
-    adminNotification: 'Yangi buyurtma qabul qilindi',
-    addedToCart: '✅ Mahsulot savatchaga qo\'shildi!',
-    errorAddingToCart: '❌ Mahsulotni savatchaga qo\'shishda xatolik. Iltimos, qayta urinib ko\'ring.',
-    errorPlacingOrder: '❌ Buyurtma berishda xatolik. Iltimos, qayta urinib ko\'ring.',
-    selectCategory: 'Katalogdan kategoriyani tanlang:',
-    
-    // Checkout options (NEW)
-    choosePaymentMethod: '💳 <b>Sotib olishni qanday tugatmoqchisiz?</b>\n\n' +
-      '🔹 <b>Onlayn To\'lash:</b> Hoziroq Telegram orqali to\'lov qiling\n' +
-      '🔹 <b>Do\'konga Bron Qilish:</b> 24 soat uchun mahsulotlarni saqlating, do\'konda kiyib ko\'ring, keyin to\'lang',
-    payOnline: '💳 Onlayn To\'lash',
-    reserveInStore: '🛍️ Do\'konga Bron Qilish (24s)',
-    reservationInfo: '📍 <b>Do\'konga Bron Qilish (24 Soat)</b>\n\n' +
-      '✅ Sizning mahsulotlar saqlanadi\n' +
-      '⏰ Hozirdan boshlab 24 soat amal qiladi\n' +
-      '🏪 Do\'konga kelip mahsulotlarni kiyib ko\'ring va to\'lang\n\n' +
-      '<b>Muddati tugaydi:</b> ',
-    reservationConfirmed: '✅ <b>Bron  Tasdiqlandi!</b>\n\n' +
-      '📌 Buyurtma #: ',
-    reservationExpiresIn: '\n⏰ 24 soat ichida muddati tugaydi\n' +
-      '🏪 Sotib olishni tugatish uchun do\'konga kelayotgan\n' +
-      '👤 Xodimga ushbu buyurtma raqamini ko\'rsiting',
-    onlinePaymentInfo: '💳 <b>Onlayn To\'lash</b>\n\n' +
-      'Xavfsiz to\'lov tizimiga jo\'natilmoqda...\n' +
-      'Buyurtma #: ',
-    onlinePaymentProcessing: '\n\n' +
-      'Buyurtmangizni tasdiqlab olish uchun to\'lovni tugatib oling.',
-    onlinePaidSuccess: '✅ <b>To\'lov Qabul Qilindi!</b>\n\n' +
-      '🎉 Buyurtmangiz tasdiqlandi\n' +
-      '📌 Buyurtma #: ',
-    onlinePaidMessage: '\n\n' +
-      'Xarid qilganingiz uchun rahmat! Sizning mahsulotlar yuborilishga tayyorlanadi.',
+    productsCommand: 'Mahsulotlar'
   },
   
   ru: {
@@ -267,63 +155,7 @@ const translations = {
       'Пожалуйста, убедитесь, что вы готовы предоставить адрес доставки при обращении.',
     
     // Commands
-    productsCommand: 'Товары',
-    
-    // Cart messages
-    addToCart: '➕ Добавить в корзину',
-    viewCart: '🛒 Просмотреть корзину',
-    selectSize: '📏 Выберите размер',
-    sizeSelected: 'Размер: ',
-    quantity: 'Количество',
-    increase: '➕',
-    decrease: '➖',
-    remove: '❌ Удалить',
-    cartEmpty: '🛒 Ваша корзина пуста. Начните покупки!',
-    cartTotal: 'Итого в корзине',
-    cartItems: 'Товаров в корзине',
-    placeOrder: '✅ Оформить заказ',
-    goBack: '⬅️ Назад',
-    goToCatalog: '📚 В каталог',
-    confirmOrder: '✅ Подтвердить заказ',
-    cancelOrder: '❌ Отмена',
-    orderConfirmed: '✅ Заказ подтвержден!',
-    orderNumberLabel: 'Заказ #',
-    subtotal: 'Промежуточный итог',
-    grandTotal: 'Итого',
-    orderDetails: '📋 Детали заказа',
-    orderPlaced: '✅ Ваш заказ успешно размещен!',
-    adminNotification: 'Получен новый заказ',
-    addedToCart: '✅ Товар добавлен в корзину!',
-    errorAddingToCart: '❌ Ошибка добавления товара в корзину. Пожалуйста, попробуйте снова.',
-    errorPlacingOrder: '❌ Ошибка при оформлении заказа. Пожалуйста, попробуйте снова.',
-    selectCategory: 'Пожалуйста, выберите категорию для просмотра:',
-    
-    // Checkout options (NEW)
-    choosePaymentMethod: '💳 <b>Как вы хотите завершить покупку?</b>\n\n' +
-      '🔹 <b>Оплатить онлайн:</b> Заплатите сейчас через Telegram\n' +
-      '🔹 <b>Зарезервировать в магазине:</b> Зарезервируйте товары на 24 часа, примерьте в магазине, оплатите позже',
-    payOnline: '💳 Оплатить онлайн',
-    reserveInStore: '🛍️ Зарезервировать (24ч)',
-    reservationInfo: '📍 <b>Резервирование в магазине (24 часа)</b>\n\n' +
-      '✅ Ваши товары будут зарезервированы\n' +
-      '⏰ Действительно 24 часа с данного момента\n' +
-      '🏪 Посетите наш магазин, примерьте и оплатите\n\n' +
-      '<b>Истекает:</b> ',
-    reservationConfirmed: '✅ <b>Резервирование Подтверждено!</b>\n\n' +
-      '📌 Заказ #: ',
-    reservationExpiresIn: '\n⏰ Истекает через 24 часа\n' +
-      '🏪 Посетите магазин для завершения покупки\n' +
-      '👤 Покажите номер заказа сотруднику',
-    onlinePaymentInfo: '💳 <b>Онлайн оплата</b>\n\n' +
-      'Переход к защищенной оплате...\n' +
-      'Заказ #: ',
-    onlinePaymentProcessing: '\n\n' +
-      'Пожалуйста, завершите оплату для подтверждения заказа.',
-    onlinePaidSuccess: '✅ <b>Платеж Получен!</b>\n\n' +
-      '🎉 Ваш заказ подтвержден\n' +
-      '📌 Заказ #: ',
-    onlinePaidMessage: '\n\n' +
-      'Спасибо за вашу покупку! Ваш товар готовится к отправке.',
+    productsCommand: 'Товары'
   }
 };
 
